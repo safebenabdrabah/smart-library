@@ -1,0 +1,47 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+              lower-case-service-id: true
+
+          routes:
+            - id: book-service
+              uri: lb://book-service
+              predicates:
+                - Path=/books/**
+
+            - id: loan-service
+              uri: lb://loan-service
+              predicates:
+                - Path=/loans/**
+
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/notifications/**
+
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/auth/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+jwt:
+  secret: Hk3Jd2X+1tK9R5aL6B2N8j4M7pQ1vYzT0wX9aPqR3sE=
+
